@@ -14,7 +14,7 @@ export function CabanasLogo({
 
   return (
     <Image
-      src="/logo/Emblema da Cabana à Beira-Rio.png"
+      src="/Emblemas/Emblema da Cabana à Beira-Rio.png"
       alt="Cabanas do Rio"
       width={1254}
       height={1254}

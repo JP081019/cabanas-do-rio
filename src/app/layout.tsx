@@ -1,14 +1,10 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Manrope } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
+import "../components/gallery/showcase.css";
 
-const display = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  display: "swap",
-  variable: "--font-display",
-});
-const body = Manrope({ subsets: ["latin"], display: "swap", variable: "--font-body" });
+const display = localFont({ src: "./fonts/PlayfairDisplay.woff", weight: "400 900", display: "swap", variable: "--font-display" });
+const body = localFont({ src: "./fonts/Montserrat.woff", weight: "100 900", display: "swap", variable: "--font-body" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.cabanasdorio.com.br"),
@@ -24,9 +20,9 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/images/natureza/rio.avif",
-        width: 1200,
-        height: 798,
+        url: "/cabanadorio/cabana-do-rio-rio-01.jpeg",
+        width: 900,
+        height: 1600,
         alt: "Rio cercado pela natureza em Alfredo Wagner",
       },
     ],

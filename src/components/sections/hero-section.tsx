@@ -50,6 +50,7 @@ export function HeroSection() {
             src={riverPhoto.src}
             alt={riverPhoto.alt}
             fill
+            quality={85}
             preload
             sizes="(max-width: 700px) 160vh, 100vw"
             className="object-cover"

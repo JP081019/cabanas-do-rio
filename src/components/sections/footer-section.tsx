@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { CabanasLogo } from "../brand-logo";
@@ -7,9 +8,9 @@ export function FooterSection() {
     <footer id="rodape" className="site-footer">
       <div className="section-shell">
         <div className="footer-main">
-          <a href="#inicio" className="footer-brand" aria-label="Cabanas do Rio, início">
+          <Link href="/#inicio" className="footer-brand" aria-label="Cabanas do Rio, início">
             <CabanasLogo variant="badge" className="footer-logo" />
-          </a>
+          </Link>
           <p>
             Caeté, Alfredo Wagner
             <br />
@@ -27,9 +28,9 @@ export function FooterSection() {
             </a>
           </nav>
           <nav aria-label="Explore o site">
-            <a href="#cabanas">Nossas cabanas</a>
-            <a href="#experiencias">A experiência</a>
-            <a href="#disponibilidade">Planeje sua estadia</a>
+            <Link href="/#cabanas">Nossas cabanas</Link>
+            <Link href="/#experiencias">A experiência</Link>
+            <Link href="/#disponibilidade">Planeje sua estadia</Link>
           </nav>
         </div>
         <div className="footer-bottom">
@@ -41,10 +42,10 @@ export function FooterSection() {
             className="creative-signature"
           >
             <Image
-              src="/logo/Identidade Minimalista JP Creative.png"
+              src="/Emblemas/Logotipo JP Minimalista em Fundo Escuro.png"
               alt=""
-              width={2172}
-              height={724}
+              width={1254}
+              height={1254}
               sizes="64px"
               className="creative-logo"
             />
@@ -53,7 +54,7 @@ export function FooterSection() {
             </span>{" "}
             <ArrowUpRight size={13} />
           </a>
-          <a href="#inicio">Voltar ao início ↑</a>
+          <Link href="/#inicio">Voltar ao início ↑</Link>
         </div>
       </div>
     </footer>

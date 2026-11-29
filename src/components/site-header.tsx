@@ -1,12 +1,14 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { CabanasLogo } from "./brand-logo";
 const links = [
-  { label: "Cabanas", href: "#cabanas" },
-  { label: "Experiência", href: "#experiencias" },
-  { label: "Localização", href: "#localizacao" },
-  { label: "Dúvidas", href: "#duvidas" },
+  { label: "Cabanas", href: "/#cabanas" },
+  { label: "Experiência", href: "/#experiencias" },
+  { label: "Galeria", href: "/galeria" },
+  { label: "Localização", href: "/#localizacao" },
+  { label: "Dúvidas", href: "/#duvidas" },
 ];
 export function SiteHeader() {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -41,19 +43,19 @@ export function SiteHeader() {
         Pular para o conteúdo
       </a>
       <header className="site-header">
-        <a href="#inicio" className="brand" aria-label="Cabanas do Rio, início">
+        <Link href="/#inicio" className="brand" aria-label="Cabanas do Rio, início">
           <CabanasLogo className="header-logo" loading="eager" />
-        </a>
+        </Link>
         <nav className="desktop-nav" aria-label="Navegação principal">
           {links.map((link) => (
-            <a key={link.href} href={link.href}>
+            <Link key={link.href} href={link.href}>
               {link.label}
-            </a>
+            </Link>
           ))}
         </nav>
-        <a className="header-book" href="#disponibilidade">
+        <Link className="header-book" href="/#disponibilidade">
           Reservar <ArrowUpRight size={16} />
-        </a>
+        </Link>
         <button
           ref={trigger}
           className="menu-trigger icon-button"
@@ -83,18 +85,18 @@ export function SiteHeader() {
           </button>
         </div>
         <nav aria-label="Navegação mobile">
-          {[...links, { label: "Planeje sua estadia", href: "#disponibilidade" }].map((link) => (
-            <a key={link.href} href={link.href} onClick={() => dialog.current?.close()}>
+          {[...links, { label: "Planeje sua estadia", href: "/#disponibilidade" }].map((link) => (
+            <Link key={link.href} href={link.href} onClick={() => dialog.current?.close()}>
               {link.label}
               <ArrowUpRight size={24} />
-            </a>
+            </Link>
           ))}
         </nav>
         <p>Um encontro com o seu próprio tempo.</p>
       </dialog>
-      <a
+      <Link
         className={`floating-booking${floating ? " is-visible" : ""}`}
-        href="#disponibilidade"
+        href="/#disponibilidade"
         tabIndex={floating ? 0 : -1}
         aria-hidden={!floating}
       >
@@ -105,7 +107,7 @@ export function SiteHeader() {
         <span>
           Ver disponibilidade <ArrowUpRight size={17} />
         </span>
-      </a>
+      </Link>
     </>
   );
 }

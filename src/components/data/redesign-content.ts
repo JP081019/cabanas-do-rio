@@ -1,6 +1,6 @@
 import { cabins as existingCabins, contactLinks } from "./site-content";
 
-export type Photo = { src: string; alt: string; caption: string; portrait?: boolean };
+export type Photo = { src: string; alt: string; caption: string; portrait?: boolean; cabinName?: string };
 export type CabinId = "rio" | "mirante";
 export type Cabin = {
   id: CabinId;
@@ -13,11 +13,9 @@ export type Cabin = {
   airbnbUrl: string;
   bookingUrl: string;
 };
-const rio = "/images/cabana-do-rio";
-const mirante = "/images/cabana-mirante-do-caeté";
 export const riverPhoto: Photo = {
-  src: "/images/natureza/rio.avif",
-  alt: "Água transparente do rio entre pedras e árvores em Alfredo Wagner",
+  src: "/cabanadorio/cabana-do-rio-rio-01.jpeg",
+  alt: "Correnteza entre pedras e árvores na margem do rio",
   caption: "O rio, no seu próprio tempo.",
 };
 export const cabinCollection: Cabin[] = [
@@ -33,68 +31,68 @@ export const cabinCollection: Cabin[] = [
     bookingUrl: existingCabins[0].bookingUrl,
     photos: [
       {
-        src: `${rio}/cabana-do-rio-exterior-01.avif`,
-        alt: "Cabana do Rio elevada em madeira e cercada por árvores",
+        src: "/cabanadorio/cabana-do-rio-exterior-01.jpeg",
+        alt: "Fachada de madeira elevada entre as árvores",
         caption: "Seu lugar entre as árvores.",
         portrait: true,
       },
       {
-        src: `${rio}/interior-01.avif`,
-        alt: "Sala com rede, sofá azul e janelas para a mata",
+        src: "/cabanadorio/cabana-do-rio-sala-rede-01.jpeg",
+        alt: "Rede, lareira e sofá diante das janelas da sala",
         caption: "A mata faz parte da sala.",
       },
       {
-        src: `${rio}/cabana-do-rio-banheira-vista-01.avif`,
-        alt: "Banho de imersão junto à janela com vista para a floresta",
+        src: "/cabanadorio/cabana-do-rio-banheira-02.jpeg",
+        alt: "Banheira redonda ao lado da janela aberta para as árvores",
         caption: "Um banho quente cercado pelo verde.",
         portrait: true,
       },
       {
-        src: `${rio}/cabana-do-rio-exterior-natureza-02.avif`,
-        alt: "Cabana de madeira integrada à vegetação do terreno",
+        src: "/cabanadorio/cabana-do-rio-exterior-03.jpeg",
+        alt: "Varanda e fachada de madeira em meio à vegetação",
         caption: "A natureza, por todos os lados.",
       },
       {
-        src: `${rio}/interior-02.avif`,
-        alt: "Sala envidraçada com lareira e vista para as árvores",
+        src: "/cabanadorio/cabana-do-rio-sala-janelas-03.jpeg",
+        alt: "Painéis de vidro e sofá azul na sala",
         caption: "Uma pausa junto à janela.",
       },
       {
-        src: `${rio}/interior-03.avif`,
-        alt: "Interior de madeira com mesa e sofá azul",
+        src: "/cabanadorio/cabana-do-rio-sala-janelas-01.jpeg",
+        alt: "Vista ampla da sala com sofá azul e janelas",
         caption: "Madeira e aconchego.",
       },
       {
-        src: `${rio}/interior-04.avif`,
-        alt: "Poltrona e janelas da cabana abertas para a mata",
+        src: "/cabanadorio/cabana-do-rio-poltrona-01.jpeg",
+        alt: "Poltrona de madeira ao lado da porta de vidro",
         caption: "Um convite a ficar.",
         portrait: true,
       },
       {
-        src: `${rio}/interior-05.avif`,
-        alt: "Rede e lareira ao lado das janelas da cabana",
+        src: "/cabanadorio/cabana-do-rio-varanda-rede-01.jpeg",
+        alt: "Rede vermelha estendida na varanda",
         caption: "Sem compromisso com o relógio.",
         portrait: true,
       },
       {
-        src: `${rio}/interior-06.avif`,
-        alt: "Quarto de madeira com cama preparada e janela",
+        src: "/cabanadorio/cabana-do-rio-quarto-02.jpeg",
+        alt: "Cama de casal e paredes de madeira no quarto",
         caption: "Descanso em cada detalhe.",
       },
       {
-        src: `${rio}/interior-07.avif`,
-        alt: "Mesa de jantar e cozinha no interior de madeira",
+        src: "/cabanadorio/cabana-do-rio-cozinha-01.jpeg",
+        alt: "Bancada de madeira com pia e janela sobre a cozinha",
         caption: "O seu próprio ritmo.",
       },
       {
-        src: `${rio}/interior-08.avif`,
-        alt: "Mesa com taças em frente à lareira acesa",
+        src: "/cabanadorio/cabana-do-rio-lareira-mesa-01.jpeg",
+        alt: "Taças sobre a mesa diante da lareira acesa",
         caption: "Fique mais um pouco.",
         portrait: true,
       },
       {
-        src: `${rio}/churrasqueira.avif`,
-        alt: "Área de churrasqueira com mesa de madeira e plantas",
+        src: "/cabanadorio/cabana-do-rio-varanda-churrasqueira-01.jpeg",
+        alt: "Churrasqueira e mesa de madeira na varanda coberta",
         caption: "Momentos à mesa.",
       },
     ],
@@ -117,56 +115,56 @@ export const cabinCollection: Cabin[] = [
     bookingUrl: existingCabins[1].bookingUrl,
     photos: [
       {
-        src: `${mirante}/exterior-02.avif`,
-        alt: "Vale, rio e montanhas vistos da varanda do Mirante do Caeté",
+        src: "/cabanadomirante/mirante-do-caete-sala-varanda-01.jpeg",
+        alt: "Sala aberta para a varanda com vista para as montanhas",
         caption: "O horizonte é seu.",
         portrait: true,
       },
       {
-        src: `${mirante}/cabana-mirante-do-caeté-exterior.avif`,
-        alt: "Mirante do Caeté com varanda elevada e escada de madeira",
+        src: "/cabanadomirante/mirante-do-caete-exterior-02.jpeg",
+        alt: "Escada de madeira no gramado de acesso ao Mirante",
         caption: "Um refúgio acima da rotina.",
         portrait: true,
       },
       {
-        src: `${mirante}/hidromassagem-interior-01.avif`,
-        alt: "Banheira do Mirante junto à janela com vista verde",
+        src: "/cabanadomirante/mirante-do-caete-hidromassagem-04.jpeg",
+        alt: "Hidromassagem cercada pela vegetação",
         caption: "Contemple. Sem pressa.",
         portrait: true,
       },
       {
-        src: `${mirante}/exterior-01.avif`,
-        alt: "Pátio do Mirante com bancos de madeira e paisagem do vale",
+        src: "/cabanadomirante/mirante-do-caete-fogueira-jardim-01.jpeg",
+        alt: "Bancos ao redor da área de fogueira no jardim",
         caption: "Lá fora, a vida acontece devagar.",
         portrait: true,
       },
       {
-        src: `${mirante}/hidromassagem-interior-02.avif`,
-        alt: "Banheira branca junto à madeira banhada pelo sol",
+        src: "/cabanadomirante/mirante-do-caete-hidromassagem-05.jpeg",
+        alt: "Espuma na banheira junto à parede de madeira",
         caption: "A luz entra. A pressa sai.",
         portrait: true,
       },
       {
-        src: `${mirante}/interior-02.avif`,
-        alt: "Quarto do Mirante com cama e paredes de madeira",
+        src: "/cabanadomirante/mirante-do-caete-quarto-01.jpeg",
+        alt: "Quarto com cama de casal e paredes de madeira",
         caption: "Aconchego para terminar o dia.",
         portrait: true,
       },
       {
-        src: `${mirante}/interior-03.avif`,
-        alt: "Cozinha do Mirante com bancada de madeira e geladeira",
+        src: "/cabanadomirante/mirante-do-caete-cozinha-01.jpeg",
+        alt: "Fogão e bancada na cozinha do Mirante",
         caption: "Prepare o dia do seu jeito.",
         portrait: true,
       },
       {
-        src: `${mirante}/interior-04.avif`,
-        alt: "Lareira acesa e poltronas no Mirante do Caeté",
+        src: "/cabanadomirante/mirante-do-caete-sala-lareira-01.jpeg",
+        alt: "Lareira acesa ao lado da poltrona e da janela",
         caption: "O calor de estar aqui.",
         portrait: true,
       },
       {
-        src: `${mirante}/interior-05.avif`,
-        alt: "Sofá azul e portas para a varanda do Mirante",
+        src: "/cabanadomirante/mirante-do-caete-sala-sofa-01.jpeg",
+        alt: "Sofá azul junto à janela da sala",
         caption: "A paisagem sempre por perto.",
         portrait: true,
       },
@@ -191,8 +189,8 @@ export const experienceMoments = [
     title: "Deixe o tempo passar.",
     text: "Um banho quente. A natureza bem perto.",
     photo: {
-      src: "/images/experiencia/cabana-do-rio-banheira-experiencia-01.avif",
-      alt: "Pessoa relaxando em banho de imersão diante da mata",
+      src: "/cabanadorio/cabana-do-rio-banheira-pessoa-01.jpeg",
+      alt: "Pessoa apoiada na borda da banheira com vista para a mata",
       caption: "Só estar aqui.",
       portrait: true,
     },

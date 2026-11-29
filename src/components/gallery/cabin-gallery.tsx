@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -113,9 +114,9 @@ export function CabinGallery({ cabin }: { cabin: Cabin }) {
             / {String(cabin.photos.length).padStart(2, "0")} fotografias
           </span>
         </span>
-        <button className="text-link" onClick={() => setFullscreen(true)}>
+        <Link className="text-link" href={`/galeria?cabana=${cabin.id === "rio" ? "cabanas" : "mirante"}`}>
           Ver todas as fotos <ArrowUpRight size={17} />
-        </button>
+        </Link>
       </div>
       <div className="amenities" aria-label="Comodidades">
         {cabin.amenities.map((amenity, index) => (

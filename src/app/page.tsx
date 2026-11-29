@@ -12,6 +12,8 @@ import { ComparisonSection } from "@/src/components/sections/comparison-section"
 import { FaqSection } from "@/src/components/sections/faq-section";
 import { SiteHeader } from "@/src/components/site-header";
 
+import { HaloSection } from "@/src/components/sections/halo-section";
+
 export default function Home() {
   return (
     <>
@@ -21,6 +23,7 @@ export default function Home() {
         <AboutSection />
         <CabinsSection />
         <ComparisonSection />
+        <HaloSection />
         <ExperienceSection />
         <GallerySection />
         <TestimonialsSection />

@@ -20,7 +20,7 @@ export function ExperienceSection() {
           </h2>
         </div>
         <div className="experience-layout">
-          <div className="experience-image">
+          <div className="experience-image" id="foto-do-momento">
             <AnimatePresence initial={false}>
               <motion.div
                 key={moment.photo.src}
@@ -44,15 +44,21 @@ export function ExperienceSection() {
             {experienceMoments.map((item, index) => (
               <button
                 key={item.time}
+                type="button"
+                aria-controls="foto-do-momento"
                 aria-pressed={selected === index}
                 onClick={() => setSelected(index)}
               >
-                <span className="timeline-dot" />
+                <span className="timeline-dot" aria-hidden="true" />
                 <small>{item.time}</small>
-                <span>{item.title}</span>
-                {selected === index ? <p>{item.text}</p> : null}
+                <span className="moment-title">{item.title}</span>
+                {selected === index ? <span className="moment-description">{item.text}</span> : null}
               </button>
             ))}
+          </div>
+          <div className="moment-mobile-caption" aria-live="polite" aria-atomic="true">
+            <p className="moment-title">{moment.title}</p>
+            <p>{moment.text}</p>
           </div>
         </div>
       </div>

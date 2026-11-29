@@ -92,6 +92,7 @@ export default function Lightbox({
           alt={photo.alt}
           fill
           sizes="100vw"
+          unoptimized
           className="lightbox-photo"
         />
         <button
@@ -110,13 +111,13 @@ export default function Lightbox({
         </button>
       </div>
       <div className="lightbox-caption" aria-live="polite">
-        <p>{photo.caption}</p>
+        <p>{photo.cabinName ? `${photo.cabinName} · ` : ""}{photo.caption}</p>
         <span>
           {String(index + 1).padStart(2, "0")} / {String(photos.length).padStart(2, "0")}
         </span>
       </div>
       <div className="lightbox-preload" aria-hidden="true">
-        <Image src={next.src} alt="" width={1200} height={900} sizes="100vw" loading="eager" />
+        <Image unoptimized src={next.src} alt="" width={1200} height={900} sizes="100vw" loading="eager" />
       </div>
     </dialog>
   );

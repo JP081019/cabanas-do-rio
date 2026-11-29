@@ -15,6 +15,7 @@ const localIPv4Addresses = Object.values(networkInterfaces()).flatMap((addresses
 const nextConfig: NextConfig = {
   // The dev WebSocket must trust the hostname used to access this machine.
   // Resolve private interface addresses at startup so DHCP changes need no code edit.
+  images: { qualities: [75, 85] },
   allowedDevOrigins: ["localhost", "127.0.0.1", ...new Set(localIPv4Addresses)],
 };
 

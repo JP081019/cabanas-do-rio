@@ -10,7 +10,7 @@ export const navigationItems = [
 export const cabins = [
   {
     name: "Cabana do Rio",
-    image: "/images/cabana-do-rio.jpeg",
+    image: "/cabanadorio/cabana-do-rio-exterior-01.jpeg",
     bookingUrl:
       "https://www.booking.com/hotel/br/cabanas-do-rio.pt-br.html?aid=360920&label=New_English_EN_ALL-GBIECAUS_14224741686-KiBH2ftIzA2ASNVrtWSzjgS217966040386%3Apl%3Ata%3Ap1%3Ap2%3Aac%3Aap%3Aneg&sid=866660a9d4c505902476345aca5784a9&dest_id=-624088&dest_type=city&dist=0&group_adults=2&group_children=0&hapos=1&hpos=1&no_rooms=1&req_adults=2&req_children=0&room1=A%2CA&sb_price_type=total&sr_order=popularity&srepoch=1786569501&srpvid=1ada959ab7cb00c5&type=total&ucfs=1&",
     airbnbUrl:
@@ -21,7 +21,7 @@ export const cabins = [
   },
   {
     name: "Cabana Mirante do Caeté",
-    image: "/images/cabana-mirante-do-caete.jpeg",
+    image: "/cabanadomirante/mirante-do-caete-exterior-02.jpeg",
     bookingUrl:
       "https://www.booking.com/hotel/br/cabana-mirante-do-caete.pt-br.html?aid=360920&label=New_English_EN_ALL-GBIECAUS_14224741686-KiBH2ftIzA2ASNVrtWSzjgS217966040386%3Apl%3Ata%3Ap1%3Ap2%3Aac%3Aap%3Aneg&sid=866660a9d4c505902476345aca5784a9&dest_id=-624088&dest_type=city&dist=0&group_adults=2&group_children=0&hapos=10&hpos=10&no_rooms=1&req_adults=2&req_children=0&room1=A%2CA&sb_price_type=total&sr_order=popularity&srepoch=1786569554&srpvid=1ada959ab7cb00c5&type=total&ucfs=1&",
     airbnbUrl:
@@ -40,14 +40,14 @@ export const experiences = [
 ];
 
 export const galleryImages = [
-  { src: "/images/img1.jpeg", alt: "Vista externa de uma cabana" },
-  { src: "/images/img2.jpeg", alt: "Ambiente natural ao redor da hospedagem" },
-  { src: "/images/img3.jpeg", alt: "Detalhe de área externa acolhedora" },
-  { src: "/images/img4.jpeg", alt: "Paisagem de natureza próxima ao rio" },
-  { src: "/images/img5.jpeg", alt: "Espaço de descanso da hospedagem" },
-  { src: "/images/img6.jpeg", alt: "Cabana integrada ao verde" },
-  { src: "/images/img7.jpeg", alt: "Caminho e vegetação do entorno" },
-  { src: "/images/img8.jpeg", alt: "Vista de experiência junto à natureza" },
+  { src: "/cabanadorio/cabana-do-rio-exterior-01.jpeg", alt: "Vista externa de uma cabana" },
+  { src: "/cabanadorio/cabana-do-rio-rio-01.jpeg", alt: "Ambiente natural ao redor da hospedagem" },
+  { src: "/cabanadorio/cabana-do-rio-varanda-rede-01.jpeg", alt: "Detalhe de área externa acolhedora" },
+  { src: "/cabanadorio/cabana-do-rio-rio-pedras-01.jpeg", alt: "Paisagem de natureza próxima ao rio" },
+  { src: "/cabanadomirante/mirante-do-caete-sala-sofa-01.jpeg", alt: "Espaço de descanso da hospedagem" },
+  { src: "/cabanadomirante/mirante-do-caete-exterior-02.jpeg", alt: "Cabana integrada ao verde" },
+  { src: "/cabanadomirante/mirante-do-caete-exterior-vista-01.jpeg", alt: "Caminho e vegetação do entorno" },
+  { src: "/cabanadorio/cabana-do-rio-banheira-pessoa-01.jpeg", alt: "Vista de experiência junto à natureza" },
 ];
 
 export const testimonials = [
