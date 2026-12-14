@@ -92,7 +92,6 @@ export default function Lightbox({
           alt={photo.alt}
           fill
           sizes="100vw"
-          unoptimized
           className="lightbox-photo"
         />
         <button
@@ -117,7 +116,7 @@ export default function Lightbox({
         </span>
       </div>
       <div className="lightbox-preload" aria-hidden="true">
-        <Image unoptimized src={next.src} alt="" width={1200} height={900} sizes="100vw" loading="eager" />
+        <Image src={next.src} alt="" width={1200} height={900} sizes="100vw" loading="eager" />
       </div>
     </dialog>
   );

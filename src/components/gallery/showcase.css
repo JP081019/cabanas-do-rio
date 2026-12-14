@@ -45,7 +45,7 @@
 .showcase-controls p span { display: block; color: var(--muted); font-variant-numeric: tabular-nums; }
 .archive-page { padding-top: 87px; }
 .archive-intro { padding-block: clamp(46px, 6vw, 90px); }
-.archive-intro h1 { font: 400 clamp(54px, 7.3vw, 110px)/1.05 var(--font-display), Georgia, serif; letter-spacing: -.055em; }
+.gallery-breadcrumb { margin-bottom: 16px; font-size: .875rem; color: var(--muted); } .gallery-breadcrumb a { color: inherit; text-decoration: underline; text-underline-offset: .2em; } .archive-intro h1 { font: 400 clamp(54px, 7.3vw, 110px)/1.05 var(--font-display), Georgia, serif; letter-spacing: -.055em; }
 .showcase-deck .showcase-stage {
   height: clamp(345px, 34vw, 480px);
   perspective: 1300px;

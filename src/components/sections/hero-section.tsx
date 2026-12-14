@@ -52,7 +52,7 @@ export function HeroSection() {
             fill
             quality={85}
             preload
-            sizes="(max-width: 700px) 160vh, 100vw"
+            sizes="(max-width: 700px) max(100vw, 56.25svh), 100vw"
             className="object-cover"
           />
           <motion.div className="hero-shade" style={{ opacity: reduced ? 0.38 : overlayOpacity }} />

@@ -8,7 +8,7 @@ const body = localFont({ src: "./fonts/Montserrat.woff", weight: "100 900", disp
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.cabanasdorio.com.br"),
-  title: "Cabanas do Rio | Hospedagem em Alfredo Wagner - SC",
+  title: "Cabanas em Alfredo Wagner, SC | Cabanas do Rio",
   description:
     "Conheça a Cabana do Rio e o Mirante do Caeté. Dois refúgios entre a mata, a madeira e o rio em Alfredo Wagner, Santa Catarina. Planeje sua estadia.",
   alternates: { canonical: "/" },

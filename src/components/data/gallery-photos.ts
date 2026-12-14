@@ -11,9 +11,9 @@ const entries: [string, number, number, string][] = [
   ["/cabanadorio/cabana-do-rio-cavalo-lago-01.jpeg", 900, 1600, "Cavalo branco à beira do lago"],
   ["/cabanadorio/cabana-do-rio-cozinha-01.jpeg", 900, 1600, "Bancada de madeira com pia e janela sobre a cozinha"],
   ["/cabanadorio/cabana-do-rio-cozinha-bancada-01.jpeg", 900, 1600, "Detalhe da bancada da cozinha com geladeira ao fundo"],
-  ["/cabanadorio/cabana-do-rio-exterior-01.jpeg", 901, 1600, "Fachada de madeira elevada entre as árvores"],
+  ["/cabanadorio/cabana-do-rio-exterior-01.webp", 901, 1600, "Fachada de madeira elevada entre as árvores"],
   ["/cabanadorio/cabana-do-rio-exterior-02.jpeg", 900, 1600, "Cabana de dois pavimentos vista do gramado"],
-  ["/cabanadorio/cabana-do-rio-exterior-03.jpeg", 900, 1600, "Varanda e fachada de madeira em meio à vegetação"],
+  ["/cabanadorio/cabana-do-rio-exterior-03.webp", 900, 1600, "Varanda e fachada de madeira em meio à vegetação"],
   ["/cabanadorio/cabana-do-rio-exterior-noite-01.jpeg", 900, 1600, "Fachada da cabana com luzes acesas à noite"],
   ["/cabanadorio/cabana-do-rio-lago-noite-01.jpeg", 900, 1600, "Reflexos das árvores no lago ao anoitecer"],
   ["/cabanadorio/cabana-do-rio-lareira-01.jpeg", 900, 1600, "Lareira preta diante das janelas da sala"],
@@ -26,7 +26,7 @@ const entries: [string, number, number, string][] = [
   ["/cabanadorio/cabana-do-rio-poltrona-vista-01.jpeg", 900, 1600, "Poltrona voltada para as árvores e as montanhas"],
   ["/cabanadorio/cabana-do-rio-quarto-01.jpeg", 900, 1600, "Cama preparada junto à janela do quarto"],
   ["/cabanadorio/cabana-do-rio-quarto-02.jpeg", 900, 1600, "Cama de casal e paredes de madeira no quarto"],
-  ["/cabanadorio/cabana-do-rio-rio-01.jpeg", 900, 1600, "Correnteza entre pedras e árvores na margem do rio"],
+  ["/cabanadorio/cabana-do-rio-rio-01.webp", 900, 1600, "Correnteza entre pedras e árvores na margem do rio"],
   ["/cabanadorio/cabana-do-rio-rio-pedras-01.jpeg", 900, 1600, "Leito rochoso do rio cercado pela mata"],
   ["/cabanadorio/cabana-do-rio-sala-janelas-01.jpeg", 1600, 900, "Vista ampla da sala com sofá azul e janelas"],
   ["/cabanadorio/cabana-do-rio-sala-janelas-02.jpeg", 900, 1600, "Sala de madeira com janelas altas junto ao sofá"],
@@ -47,7 +47,7 @@ const entries: [string, number, number, string][] = [
   ["/cabanadomirante/mirante-do-caete-cozinha-01.jpeg", 900, 1600, "Fogão e bancada na cozinha do Mirante"],
   ["/cabanadomirante/mirante-do-caete-cozinha-mesa-01.jpeg", 901, 1600, "Mesa e cadeiras de madeira junto à cozinha"],
   ["/cabanadomirante/mirante-do-caete-exterior-01.jpeg", 1086, 1448, "Fachada elevada do Mirante vista de baixo"],
-  ["/cabanadomirante/mirante-do-caete-exterior-02.jpeg", 900, 1600, "Escada de madeira no gramado de acesso ao Mirante"],
+  ["/cabanadomirante/mirante-do-caete-exterior-02.webp", 900, 1600, "Escada de madeira no gramado de acesso ao Mirante"],
   ["/cabanadomirante/mirante-do-caete-exterior-03.jpeg", 1086, 1448, "Varanda coberta na frente do Mirante"],
   ["/cabanadomirante/mirante-do-caete-exterior-04.jpeg", 900, 1600, "Lateral de madeira do Mirante sobre o terreno"],
   ["/cabanadomirante/mirante-do-caete-exterior-jardim-01.jpeg", 899, 1600, "Jardim na encosta abaixo da cabana"],
@@ -83,7 +83,7 @@ export const galleryPhotos = entries.map(([src, width, height, caption]) => {
 export type GalleryPhoto = (typeof galleryPhotos)[number];
 
 function findPhoto(name: string) {
-  const photo = galleryPhotos.find(item => item.src.endsWith("/" + name + ".jpeg"));
+  const photo = galleryPhotos.find(item => item.src.split("/").at(-1)?.replace(/\.[^.]+$/, "") === name);
   if (!photo) throw new Error(`Fotografia ausente no catálogo: ${name}`);
   return photo;
 }

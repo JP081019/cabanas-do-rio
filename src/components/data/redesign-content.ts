@@ -14,7 +14,7 @@ export type Cabin = {
   bookingUrl: string;
 };
 export const riverPhoto: Photo = {
-  src: "/cabanadorio/cabana-do-rio-rio-01.jpeg",
+  src: "/cabanadorio/cabana-do-rio-rio-01.webp",
   alt: "Correnteza entre pedras e árvores na margem do rio",
   caption: "O rio, no seu próprio tempo.",
 };
@@ -31,7 +31,7 @@ export const cabinCollection: Cabin[] = [
     bookingUrl: existingCabins[0].bookingUrl,
     photos: [
       {
-        src: "/cabanadorio/cabana-do-rio-exterior-01.jpeg",
+        src: "/cabanadorio/cabana-do-rio-exterior-01.webp",
         alt: "Fachada de madeira elevada entre as árvores",
         caption: "Seu lugar entre as árvores.",
         portrait: true,
@@ -48,7 +48,7 @@ export const cabinCollection: Cabin[] = [
         portrait: true,
       },
       {
-        src: "/cabanadorio/cabana-do-rio-exterior-03.jpeg",
+        src: "/cabanadorio/cabana-do-rio-exterior-03.webp",
         alt: "Varanda e fachada de madeira em meio à vegetação",
         caption: "A natureza, por todos os lados.",
       },
@@ -121,7 +121,7 @@ export const cabinCollection: Cabin[] = [
         portrait: true,
       },
       {
-        src: "/cabanadomirante/mirante-do-caete-exterior-02.jpeg",
+        src: "/cabanadomirante/mirante-do-caete-exterior-02.webp",
         alt: "Escada de madeira no gramado de acesso ao Mirante",
         caption: "Um refúgio acima da rotina.",
         portrait: true,
