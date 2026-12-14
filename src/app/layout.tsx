@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import { SiteAnalytics } from "../components/site-analytics";
 import "../components/gallery/showcase.css";
 
 const display = localFont({ src: "./fonts/PlayfairDisplay.woff", weight: "400 900", display: "swap", variable: "--font-display" });
@@ -39,7 +40,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR">
-      <body className={`${display.variable} ${body.variable}`}>{children}</body>
+      <body className={`${display.variable} ${body.variable}`}>{children}<SiteAnalytics /></body>
     </html>
   );
 }

@@ -2188,3 +2188,45 @@ p {
   .button > svg, .header-book > svg { transition: none; }
   .button:hover > svg, .header-book:hover > svg { transform: none; }
 }
+
+.analytics-options {
+  position: fixed;
+  z-index: 90;
+  inset: auto 1rem 1rem auto;
+  width: min(28rem, calc(100% - 2rem));
+  max-height: calc(100svh - 2rem);
+  overflow: auto;
+  padding: 1.15rem;
+  background: #f7f2e8;
+  color: #18291c;
+  border: 1px solid #7b877a;
+  border-radius: .6rem;
+  box-shadow: 0 .4rem 1.5rem #14201729;
+  font-size: .875rem;
+  line-height: 1.6;
+}
+.analytics-options h2 { font-size: 1rem; margin: 0 0 .3rem; }
+.analytics-options p { margin: 0; }
+.analytics-actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: .8rem; }
+.analytics-actions button {
+  cursor: pointer;
+  color: inherit;
+  border: 1px solid #3a503d;
+  background: transparent;
+  border-radius: .3rem;
+  min-height: 44px;
+  padding: .4rem .65rem;
+}
+.analytics-settings-link {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  min-height: 44px;
+}
+.analytics-options :focus-visible, .analytics-settings-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}

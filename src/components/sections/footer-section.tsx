@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
+import { AnalyticsSettingsLink } from "../site-analytics";
 import { CabanasLogo } from "../brand-logo";
 import { contactLinks } from "../data/site-content";
 export function FooterSection() {
@@ -34,6 +35,7 @@ export function FooterSection() {
           </nav>
         </div>
         <div className="footer-bottom">
+          <AnalyticsSettingsLink />
           <p>© {new Date().getFullYear()} Cabanas do Rio</p>
           <a
             href="https://jpcreative.com.br"
