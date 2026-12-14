@@ -5,6 +5,11 @@ import { motion, useMotionValueEvent, useScroll, useTransform } from "framer-mot
 import { useReducedMotion } from "../use-reduced-motion";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { riverPhoto } from "../data/redesign-content";
+const heroSizes = "max(100vw, 56.25svh)";
+const heroSources = [540, 720, 828, 900].map((width) =>
+  `/cabanadorio/cabana-do-rio-rio-01-${width}.avif ${width}w`,
+).join(", ");
+
 export function HeroSection() {
   const ref = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
@@ -44,17 +49,20 @@ export function HeroSection() {
       className="hero"
       aria-label="Cabanas do Rio, hospedagem em Alfredo Wagner"
     >
+      <link rel="preload" as="image" type="image/avif" imageSrcSet={heroSources} imageSizes={heroSizes} fetchPriority="high" />
       <div className="hero-sticky">
         <motion.div className="hero-media" style={reduced ? undefined : { clipPath }}>
-          <Image
-            src={riverPhoto.src}
-            alt={riverPhoto.alt}
-            fill
-            quality={85}
-            preload
-            sizes="(max-width: 700px) max(100vw, 56.25svh), 100vw"
-            className="object-cover"
-          />
+          <picture>
+            <source type="image/avif" srcSet={heroSources} sizes={heroSizes} />
+            <Image
+              src={riverPhoto.src}
+              alt={riverPhoto.alt}
+              fill
+              unoptimized
+              fetchPriority="high"
+              className="object-cover"
+            />
+          </picture>
           <motion.div className="hero-shade" style={{ opacity: reduced ? 0.38 : overlayOpacity }} />
         </motion.div>
         <h1 className="hero-wordmark" aria-label="Cabanas do Rio">
