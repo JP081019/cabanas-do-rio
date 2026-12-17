@@ -109,6 +109,26 @@ export function SiteAnalytics() {
     });
   }, [choice, pathname]);
 
+  useEffect(() => {
+    if (!allowsAnalytics() || choice !== "accepted" || !pathname || !Object.hasOwn(titles, pathname)) return;
+    const capture = (event: MouseEvent) => {
+      const channel = event.target instanceof Element
+        ? event.target.closest<HTMLAnchorElement>("a[data-contact-channel]")?.dataset.contactChannel
+        : undefined;
+      if (channel !== "whatsapp" && channel !== "airbnb" && channel !== "booking") return;
+      if ((window as unknown as AnalyticsWindow)[`ga-disable-${measurementId()}`]) return;
+      initialize()("event", "contact_click", {
+        contact_channel: channel,
+        page_location: `https://www.cabanasdorio.com.br${pathname}`,
+        page_title: titles[pathname],
+        page_referrer: "",
+        ignore_referrer: true,
+      });
+    };
+    document.addEventListener("click", capture, true);
+    return () => document.removeEventListener("click", capture, true);
+  }, [choice, pathname]);
+
   function save(next: Choice) {
     const id = measurementId();
     let stored = false;
@@ -168,7 +188,7 @@ export function SiteAnalytics() {
               onChange={(event) => setAllowMeasurement(event.target.checked)} />
             Permitir cookies de medição
           </label>
-          <p>Com sua permissão, o Google Analytics mede visitas à página inicial e à galeria. Isso não afeta o funcionamento do site.</p>
+          <p>Com sua permissão, o Google Analytics mede visitas e cliques nos botões de WhatsApp, Airbnb e Booking. Isso não afeta o funcionamento do site.</p>
           <div className="analytics-actions">
             <button type="button" onClick={() => save(allowMeasurement ? "accepted" : "declined")}>Salvar preferências</button>
             <button type="button" onClick={() => show("notice")}>Voltar</button>
@@ -177,7 +197,7 @@ export function SiteAnalytics() {
       ) : (
         <>
           <h2 id="cabanas-analytics-title">Privacidade e cookies</h2>
-          <p>A escolha de cookies fica guardada neste navegador. Se você aceitar a medição, o Google Analytics mede visitas à página inicial e à galeria, sem informações de reserva, contato ou filtros da galeria. Você pode alterar sua escolha em “Privacidade e cookies”, no rodapé. Consulte também a <a href="https://policies.google.com/privacy?hl=pt-BR" target="_blank" rel="noreferrer">Política de Privacidade do Google</a>.</p>
+          <p>A escolha de cookies fica guardada neste navegador. Se você aceitar a medição, o Google Analytics mede visitas à página inicial e à galeria e contabiliza cliques nos botões de WhatsApp, Airbnb e Booking, sem incluir links de destino, mensagens, dados de reserva ou filtros da galeria. Você pode alterar sua escolha em “Privacidade e cookies”, no rodapé. Consulte também a <a href="https://policies.google.com/privacy?hl=pt-BR" target="_blank" rel="noreferrer">Política de Privacidade do Google</a>.</p>
           <div className="analytics-actions">
             <button type="button" onClick={() => show("notice")}>Voltar</button>
           </div>

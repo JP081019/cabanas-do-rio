@@ -383,3 +383,15 @@
     animation: none;
   }
 }
+
+.availability-contact-fallback {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem 1rem;
+  margin-bottom: 1rem;
+  padding: .85rem;
+  border: 1px solid var(--line);
+}
+.availability-contact-fallback p { margin: 0; }
+.availability-contact-fallback a { min-height: 44px; }

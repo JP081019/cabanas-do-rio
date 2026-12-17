@@ -12,9 +12,9 @@ export const cabins = [
     name: "Cabana do Rio",
     image: "/cabanadorio/cabana-do-rio-exterior-01.jpeg",
     bookingUrl:
-      "https://www.booking.com/hotel/br/cabanas-do-rio.pt-br.html?aid=360920&label=New_English_EN_ALL-GBIECAUS_14224741686-KiBH2ftIzA2ASNVrtWSzjgS217966040386%3Apl%3Ata%3Ap1%3Ap2%3Aac%3Aap%3Aneg&sid=866660a9d4c505902476345aca5784a9&dest_id=-624088&dest_type=city&dist=0&group_adults=2&group_children=0&hapos=1&hpos=1&no_rooms=1&req_adults=2&req_children=0&room1=A%2CA&sb_price_type=total&sr_order=popularity&srepoch=1786569501&srpvid=1ada959ab7cb00c5&type=total&ucfs=1&",
+      "https://www.booking.com/hotel/br/cabanas-do-rio.pt-br.html",
     airbnbUrl:
-      "https://www.airbnb.co.in/rooms/618180324835286918?source_impression_id=p3_1786569721_P3Ks5JWw2EWFge0X",
+      "https://www.airbnb.com.br/rooms/618180324835286918",
     description:
       "Uma cabana acolhedora para acordar perto da água, descansar sem pressa e sentir a paisagem por perto.",
     details: ["Vista para o rio", "Varanda privativa", "Clima intimista"],
@@ -23,9 +23,9 @@ export const cabins = [
     name: "Cabana Mirante do Caeté",
     image: "/cabanadomirante/mirante-do-caete-exterior-02.jpeg",
     bookingUrl:
-      "https://www.booking.com/hotel/br/cabana-mirante-do-caete.pt-br.html?aid=360920&label=New_English_EN_ALL-GBIECAUS_14224741686-KiBH2ftIzA2ASNVrtWSzjgS217966040386%3Apl%3Ata%3Ap1%3Ap2%3Aac%3Aap%3Aneg&sid=866660a9d4c505902476345aca5784a9&dest_id=-624088&dest_type=city&dist=0&group_adults=2&group_children=0&hapos=10&hpos=10&no_rooms=1&req_adults=2&req_children=0&room1=A%2CA&sb_price_type=total&sr_order=popularity&srepoch=1786569554&srpvid=1ada959ab7cb00c5&type=total&ucfs=1&",
+      "https://www.booking.com/hotel/br/cabana-mirante-do-caete.pt-br.html",
     airbnbUrl:
-      "https://www.airbnb.com.br/rooms/755164595600428759?source_impression_id=p3_1786569778_P3I6PEyP1Pj7547p",
+      "https://www.airbnb.com.br/rooms/755164595600428759",
     description:
       "Uma estadia elevada para contemplar a mata, o céu e os sons naturais do entorno.",
     details: ["Mirante integrado", "Banho relaxante", "Contato com a mata"],

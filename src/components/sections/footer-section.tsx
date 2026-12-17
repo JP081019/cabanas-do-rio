@@ -21,7 +21,7 @@ export function FooterSection() {
             <a href={contactLinks.instagram} target="_blank" rel="noreferrer">
               Instagram <ArrowUpRight size={14} />
             </a>
-            <a href={contactLinks.whatsapp} target="_blank" rel="noreferrer">
+            <a data-contact-channel="whatsapp" href={contactLinks.whatsapp} target="_blank" rel="noreferrer">
               WhatsApp <ArrowUpRight size={14} />
             </a>
             <a href={contactLinks.email}>

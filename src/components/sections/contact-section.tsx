@@ -31,6 +31,7 @@ export function ContactSection() {
           </div>
           <a
             className="text-link"
+            data-contact-channel="whatsapp"
             href={whatsappMessage(
               `Olá! Estou planejando minha estadia nas Cabanas do Rio e gostaria de conversar sobre: ${subject}.`,
             )}

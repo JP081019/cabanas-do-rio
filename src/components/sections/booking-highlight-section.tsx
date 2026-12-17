@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { ArrowUpRight, CalendarDays, Check, LoaderCircle, MessageCircle } from "lucide-react";
 import { cabinCollection, whatsappMessage, type CabinId } from "../data/redesign-content";
 import { platformStayUrl } from "../data/availability";
@@ -55,44 +55,37 @@ export function BookingHighlightSection() {
     observer.observe(ref.current);
     return () => observer.disconnect();
   }, []);
-  useEffect(() => {
-    function chooseCabin(event: MouseEvent) {
-      const anchor = (event.target as Element).closest<HTMLAnchorElement>("a[data-cabin]");
-      const id = anchor?.dataset.cabin;
-      if (id === "rio" || id === "mirante") {
-        const previous = checkController.current;
-        checkController.current = null;
-        previous?.abort();
-        setCabinId(id);
-        setCheckIn("");
-        setCheckOut("");
-        setResult(null);
-        setChecking(false);
-        setChoosing("checkIn");
-      }
-    }
-    document.addEventListener("click", chooseCabin);
-    return () => {
-      document.removeEventListener("click", chooseCabin);
-      const previous = checkController.current;
-      checkController.current = null;
-      previous?.abort();
-    };
-  }, []);
-  function resetResult() {
+  const resetResult = useCallback(() => {
     const previous = checkController.current;
     checkController.current = null;
     previous?.abort();
     setChecking(false);
     setResult(null);
-  }
-  function chooseCabin(id: CabinId) {
+  }, []);
+  const chooseCabin = useCallback((id: CabinId) => {
+    if (id === cabinId) return;
     resetResult();
     setCabinId(id);
     setCheckIn("");
     setCheckOut("");
     setChoosing("checkIn");
-  }
+  }, [cabinId, resetResult]);
+  useEffect(() => {
+    function followCabinLink(event: MouseEvent) {
+      if (event.defaultPrevented || event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      const anchor = event.target instanceof Element
+        ? event.target.closest<HTMLAnchorElement>('a[href="#disponibilidade"][data-cabin]')
+        : null;
+      const id = anchor?.dataset.cabin;
+      if (id !== "rio" && id !== "mirante") return;
+      chooseCabin(id);
+      setEnabled(true);
+      requestAnimationFrame(() => ref.current?.querySelector<HTMLElement>(".booking-heading h2")?.focus({ preventScroll: true }));
+    }
+    document.addEventListener("click", followCabinLink);
+    return () => document.removeEventListener("click", followCabinLink);
+  }, [chooseCabin]);
+  useEffect(() => () => checkController.current?.abort(), []);
   function selectDay(day: string) {
     resetResult();
     if (choosing === "checkIn" || !checkIn || day <= checkIn) {
@@ -154,15 +147,18 @@ export function BookingHighlightSection() {
   const nightsText = `${nights} ${nights === 1 ? "noite" : "noites"}`;
   const message =
     checkIn && checkOut
-      ? `Olá! Gostaria de consultar a estadia na ${cabin.name}, de ${formatStayDate(checkIn, { year: "numeric" })} a ${formatStayDate(checkOut, { year: "numeric" })} (${nightsText}).`
-      : `Olá! Gostaria de saber mais sobre a ${cabin.name}.`;
+      ? `Olá! Gostaria de consultar disponibilidade para: ${cabin.name}, de ${formatStayDate(checkIn, { year: "numeric" })} a ${formatStayDate(checkOut, { year: "numeric" })} (${nightsText}).`
+      : checkIn
+        ? `Olá! Gostaria de consultar disponibilidade para: ${cabin.name}, com entrada em ${formatStayDate(checkIn, { year: "numeric" })} e saída a combinar.`
+        : `Olá! Gostaria de saber mais sobre esta opção: ${cabin.name}.`;
+  const needsDirectContact = unknown || result?.status === "unconfirmed";
   const stay = checkIn && checkOut ? { cabinId, checkIn, checkOut } : null;
   return (
     <section ref={ref} id="disponibilidade" className="booking-section">
       <div className="section-shell">
         <div className="booking-heading">
           <p className="eyebrow">Dê espaço para a sua próxima pausa</p>
-          <h2>Planeje sua estadia.</h2>
+          <h2 tabIndex={-1}>Planeje sua estadia.</h2>
           <p>Escolha seu refúgio. Imagine os dias. Consulte o período.</p>
         </div>
         <form className="booking-form availability-form" onSubmit={submit}>
@@ -208,6 +204,15 @@ export function BookingHighlightSection() {
               </span>
             )}
           </div>
+          {needsDirectContact ? (
+            <div className="availability-contact-fallback">
+              <p>Confirme diretamente com a equipe pelo WhatsApp.</p>
+              <a className="button" data-contact-channel="whatsapp" href={whatsappMessage(message)}
+                target="_blank" rel="noreferrer">
+                <MessageCircle size={17} aria-hidden="true" /> Consultar pelo WhatsApp
+              </a>
+            </div>
+          ) : null}
           {window ? (
             <StayCalendar
               today={today}
@@ -303,6 +308,7 @@ export function BookingHighlightSection() {
         </div>
         <div className="booking-platforms">
           <a
+            data-contact-channel="airbnb"
             href={stay ? platformStayUrl(cabin.airbnbUrl, "airbnb", stay) : cabin.airbnbUrl}
             target="_blank"
             rel="noreferrer"
@@ -311,6 +317,7 @@ export function BookingHighlightSection() {
             <ArrowUpRight size={17} />
           </a>
           <a
+            data-contact-channel="booking"
             href={stay ? platformStayUrl(cabin.bookingUrl, "booking", stay) : cabin.bookingUrl}
             target="_blank"
             rel="noreferrer"
@@ -318,7 +325,7 @@ export function BookingHighlightSection() {
             {result?.status === "available" ? "Reservar pelo Booking" : "Consultar no Booking"}{" "}
             <ArrowUpRight size={17} />
           </a>
-          <a href={whatsappMessage(message)} target="_blank" rel="noreferrer">
+          <a data-contact-channel="whatsapp" href={whatsappMessage(message)} target="_blank" rel="noreferrer">
             <MessageCircle size={17} />
             Falar pelo WhatsApp <ArrowUpRight size={17} />
           </a>
