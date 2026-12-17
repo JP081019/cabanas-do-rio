@@ -38,7 +38,7 @@ export function BookingHighlightSection() {
     () => civilDate(),
     () => "",
   );
-  const { data, loading, retry, update } = useAvailability(cabinId, enabled);
+  const { data, loading, update } = useAvailability(cabinId, enabled);
   const cabin = cabinCollection.find((item) => item.id === cabinId)!;
   const window = today ? calendarWindow(today) : null;
   useEffect(() => {
@@ -151,7 +151,13 @@ export function BookingHighlightSection() {
       : checkIn
         ? `Olá! Gostaria de consultar disponibilidade para: ${cabin.name}, com entrada em ${formatStayDate(checkIn, { year: "numeric" })} e saída a combinar.`
         : `Olá! Gostaria de saber mais sobre esta opção: ${cabin.name}.`;
-  const needsDirectContact = unknown || result?.status === "unconfirmed";
+  const needsReload = unknown || result?.status === "unconfirmed";
+  function reloadAvailability() {
+    const url = new URL(globalThis.location.href);
+    url.hash = "disponibilidade";
+    globalThis.history.replaceState(globalThis.history.state, "", url);
+    globalThis.location.reload();
+  }
   const stay = checkIn && checkOut ? { cabinId, checkIn, checkOut } : null;
   return (
     <section ref={ref} id="disponibilidade" className="booking-section">
@@ -181,16 +187,12 @@ export function BookingHighlightSection() {
                 <LoaderCircle size={15} className="availability-spinner" /> Consultando os
                 calendários…
               </span>
-            ) : unknown ? (
-              <span>
-                Não conseguimos confirmar a disponibilidade dessas datas agora.{" "}
-                <button
-                  type="button"
-                  onClick={() => {
-                    resetResult();
-                    retry();
-                  }}
-                >
+            ) : needsReload ? (
+              <span className="availability-retry">
+                <span>
+                  Não conseguimos confirmar a disponibilidade agora. Recarregue a página para consultar os calendários novamente.
+                </span>
+                <button type="button" className="button" onClick={reloadAvailability}>
                   Tentar novamente
                 </button>
               </span>
@@ -204,15 +206,6 @@ export function BookingHighlightSection() {
               </span>
             )}
           </div>
-          {needsDirectContact ? (
-            <div className="availability-contact-fallback">
-              <p>Confirme diretamente com a equipe pelo WhatsApp.</p>
-              <a className="button" data-contact-channel="whatsapp" href={whatsappMessage(message)}
-                target="_blank" rel="noreferrer">
-                <MessageCircle size={17} aria-hidden="true" /> Consultar pelo WhatsApp
-              </a>
-            </div>
-          ) : null}
           {window ? (
             <StayCalendar
               today={today}
@@ -288,7 +281,7 @@ export function BookingHighlightSection() {
                 <small>
                   Essas datas estão disponíveis conforme a última sincronização dos calendários.
                 </small>
-              ) : (
+              ) : result.status !== "unconfirmed" ? (
                 <button
                   type="button"
                   className="text-link"
@@ -302,7 +295,7 @@ export function BookingHighlightSection() {
                 >
                   Escolher outras datas
                 </button>
-              )}
+              ) : null}
             </div>
           ) : null}
         </div>

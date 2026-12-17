@@ -3,12 +3,10 @@ import { useEffect, useState } from "react";
 import type { AvailabilityResponse, CabinId } from "../../lib/availability/types";
 
 export function useAvailability(cabin: CabinId, enabled: boolean) {
-  const [attempt, setAttempt] = useState(0);
   const [received, setReceived] = useState<{
-    key: string;
+    cabin: CabinId;
     data: AvailabilityResponse | null;
   } | null>(null);
-  const key = `${cabin}:${attempt}`;
   useEffect(() => {
     if (!enabled) return;
     let active = true;
@@ -23,10 +21,10 @@ export function useAvailability(cabin: CabinId, enabled: boolean) {
         const data: AvailabilityResponse = await response.json();
         if (data.cabin !== cabin || !Array.isArray(data.blockedPeriods))
           throw new Error("Availability unavailable");
-        if (active && !controller.signal.aborted) setReceived({ key, data });
+        if (active && !controller.signal.aborted) setReceived({ cabin, data });
       })
       .catch(() => {
-        if (active) setReceived({ key, data: null });
+        if (active) setReceived({ cabin, data: null });
       })
       .finally(() => clearTimeout(timer));
     return () => {
@@ -34,11 +32,10 @@ export function useAvailability(cabin: CabinId, enabled: boolean) {
       controller.abort();
       clearTimeout(timer);
     };
-  }, [cabin, enabled, key]);
+  }, [cabin, enabled]);
   return {
-    loading: !enabled || received?.key !== key,
-    data: received?.key === key ? received.data : null,
-    retry: () => setAttempt((value) => value + 1),
-    update: (data: AvailabilityResponse) => setReceived({ key, data }),
+    loading: !enabled || received?.cabin !== cabin,
+    data: received?.cabin === cabin ? received.data : null,
+    update: (data: AvailabilityResponse) => setReceived({ cabin, data }),
   };
 }

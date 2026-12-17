@@ -41,10 +41,20 @@
   align-items: center;
   gap: 9px;
 }
-.availability-status button {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.availability-status > .availability-retry {
+  width: 100%;
+  justify-content: space-between;
+  gap: .75rem 1rem;
+  padding: .85rem;
+  border: 1px solid var(--line);
+  color: var(--forest);
+  font-size: .875rem;
+  line-height: 1.45;
+}
+.availability-retry > span { flex: 1 1 16rem; }
+.availability-retry > .button {
   min-height: 44px;
+  margin: 0;
 }
 .availability-spinner {
   animation: availability-spin 1s linear infinite;
@@ -383,15 +393,3 @@
     animation: none;
   }
 }
-
-.availability-contact-fallback {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: .6rem 1rem;
-  margin-bottom: 1rem;
-  padding: .85rem;
-  border: 1px solid var(--line);
-}
-.availability-contact-fallback p { margin: 0; }
-.availability-contact-fallback a { min-height: 44px; }
