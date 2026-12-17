@@ -75,6 +75,8 @@ export function SiteAnalytics() {
   const pathname = usePathname();
   const [choice, setChoice] = useState<Choice | "undecided" | null>(null);
   const [settings, setSettings] = useState(false);
+  const [view, setView] = useState<"notice" | "choices" | "privacy">("notice");
+  const [allowMeasurement, setAllowMeasurement] = useState(false);
   const activeLink = useRef<HTMLElement | null>(null);
   const lastPath = useRef<string | null>(null);
   const panel = useRef<HTMLElement>(null);
@@ -124,7 +126,13 @@ export function SiteAnalytics() {
     }
     setChoice(next);
     setSettings(false);
+    setView("notice");
     activeLink.current?.focus();
+  }
+
+  function show(next: typeof view) {
+    setView(next);
+    panel.current?.focus();
   }
 
   if (choice !== "undecided" && !settings) return null;
@@ -133,17 +141,48 @@ export function SiteAnalytics() {
       aria-labelledby="cabanas-analytics-title"
       onKeyDown={(event) => {
         if (event.key !== "Escape") return;
-        if (choice === "undecided") save("declined");
+        if (view !== "notice") show("notice");
+        else if (choice === "undecided") save("declined");
         else { setSettings(false); activeLink.current?.focus(); }
       }}>
-      <h2 id="cabanas-analytics-title">Privacidade e cookies</h2>
-      <p>Com sua permissão, usamos o Google Analytics para medir visitas à página inicial e à galeria.
-        A medição não inclui informações de reserva, contato ou filtros da galeria.
-        Você pode recusar ou mudar sua escolha no rodapé. <a href="https://policies.google.com/privacy?hl=pt-BR" target="_blank" rel="noreferrer">Privacidade no Google</a>.</p>
-      <div className="analytics-actions">
-        <button type="button" onClick={() => save("declined")}>Recusar</button>
-        <button type="button" onClick={() => save("accepted")}>Aceitar medição</button>
-      </div>
+      {view === "notice" ? (
+        <>
+          <h2 id="cabanas-analytics-title">Ei, que tal um cookie? 🍪</h2>
+          <p>Não são os de chocolate, mas ajudam bastante! Usamos cookies para fazer o site funcionar direitinho, lembrar suas preferências e entender o que você mais gosta por aqui. Você decide quais quer permitir. Saiba mais na nossa{" "}
+            <button type="button" className="analytics-policy-button" onClick={() => show("privacy")}>Política de Privacidade</button>.</p>
+          <div className="analytics-actions">
+            <button type="button" onClick={() => save("accepted")}>Aceitar e continuar</button>
+            <button type="button" onClick={() => save("declined")}>Apenas os essenciais</button>
+            <button type="button" onClick={() => {
+              setAllowMeasurement(choice === "accepted");
+              show("choices");
+            }}>Escolher cookies</button>
+          </div>
+        </>
+      ) : view === "choices" ? (
+        <>
+          <h2 id="cabanas-analytics-title">Escolher cookies</h2>
+          <p><strong>Essenciais</strong>: sempre ativos. Sua escolha é guardada neste navegador para que o aviso não reapareça.</p>
+          <label className="analytics-category">
+            <input type="checkbox" checked={allowMeasurement}
+              onChange={(event) => setAllowMeasurement(event.target.checked)} />
+            Permitir cookies de medição
+          </label>
+          <p>Com sua permissão, o Google Analytics mede visitas à página inicial e à galeria. Isso não afeta o funcionamento do site.</p>
+          <div className="analytics-actions">
+            <button type="button" onClick={() => save(allowMeasurement ? "accepted" : "declined")}>Salvar preferências</button>
+            <button type="button" onClick={() => show("notice")}>Voltar</button>
+          </div>
+        </>
+      ) : (
+        <>
+          <h2 id="cabanas-analytics-title">Privacidade e cookies</h2>
+          <p>A escolha de cookies fica guardada neste navegador. Se você aceitar a medição, o Google Analytics mede visitas à página inicial e à galeria, sem informações de reserva, contato ou filtros da galeria. Você pode alterar sua escolha em “Privacidade e cookies”, no rodapé. Consulte também a <a href="https://policies.google.com/privacy?hl=pt-BR" target="_blank" rel="noreferrer">Política de Privacidade do Google</a>.</p>
+          <div className="analytics-actions">
+            <button type="button" onClick={() => show("notice")}>Voltar</button>
+          </div>
+        </>
+      )}
     </section>
   );
 }
